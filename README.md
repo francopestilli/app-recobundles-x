@@ -10,7 +10,7 @@
 ## Outputs
 
 - `wmc` (neuro/wmc) -- White matter classification: recognized bundle assignments for each streamline.
-- `tcks` (neuro/tcks) -- Recognized bundles as a collection of MRtrix (.tck) files, one per bundle.
+- `tcks` (neuro/tcks) -- Recognized bundles as a collection of MRtrix (.tck) files, one per bundle, in `tcks/tcks/`; `tcks/tcks.json` lists each bundle's name, file name and streamline count.
 
 ## Usage
 

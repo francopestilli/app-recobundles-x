@@ -6,7 +6,8 @@ BundleSeg multi-bundle recognition pipeline (scilpy 2.3.0 + ANTs).
 
 Outputs:
   wmc/classification.mat  — neuro/wmc white matter classification
-  tcks/                   — per-bundle .tck files  (neuro/tcks)
+  tcks/tcks/*.tck         — per-bundle .tck files  (neuro/tcks)
+  tcks/tcks.json          — name, file name and streamline count of each bundle
 """
 
 import json
@@ -19,6 +20,8 @@ from pathlib import Path
 import numpy as np
 import requests
 from scipy.io import savemat
+
+from make_tcks_json import make_tcks_json
 
 CONFIG_FILE = "config.json"
 
@@ -171,7 +174,9 @@ def main():
 
     # 5. Build brainlife.io outputs
     print("=== 5/5  Building outputs ===", flush=True)
-    trk_to_tck(bundles_dir, "tcks")
+    # The output ID is "tcks"; neuro/tcks keeps the bundles in its own tcks/ folder inside it.
+    trk_to_tck(bundles_dir, "tcks/tcks")
+    make_tcks_json("tcks")
     bundles_to_wmc(bundles_dir, "wmc")
 
     print("=== Done ===", flush=True)
